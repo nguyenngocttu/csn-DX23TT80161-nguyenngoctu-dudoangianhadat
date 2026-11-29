@@ -1,0 +1,9 @@
+services:
+  house-price-app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: tvu-linear-regression-house-price
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

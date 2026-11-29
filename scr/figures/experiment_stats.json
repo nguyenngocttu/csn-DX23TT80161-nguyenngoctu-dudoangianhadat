@@ -1,0 +1,472 @@
+{
+  "eda": {
+    "n_rows_raw": 500,
+    "n_cols": 11,
+    "total_missing": 38,
+    "missing_counts": {
+      "so_phong_wc": 9,
+      "mat_tien_m": 12,
+      "nam_xay_dung": 10,
+      "phap_ly": 7
+    },
+    "total_outlier_rows": 25,
+    "n_rows_clean": 475,
+    "n_train": 380,
+    "n_test": 95,
+    "n_features_encoded": 23,
+    "price_min": 1.22,
+    "price_max": 10.3,
+    "price_mean": 5.4,
+    "price_median": 5.26,
+    "price_std": 1.67,
+    "corr_with_price": {
+      "dien_tich": 0.558,
+      "so_phong_ngu": 0.584,
+      "so_phong_wc": 0.529,
+      "so_tang": 0.44,
+      "mat_tien_m": 0.384,
+      "khoang_cach_trung_tam_km": -0.572,
+      "nam_xay_dung": 0.112
+    }
+  },
+  "models_linear": {
+    "numpy_gd": {
+      "train": {
+        "MAE": 0.251713361859298,
+        "RMSE": 0.31890203951764606,
+        "R2": 0.9640008483273186,
+        "MAPE (%)": 5.278743915796479
+      },
+      "test": {
+        "MAE": 0.27110652311340855,
+        "RMSE": 0.350582333526813,
+        "R2": 0.9519336454471513,
+        "MAPE (%)": 4.977793585674755
+      },
+      "time_ms": 42.688,
+      "init_loss": 31.4039,
+      "final_loss": 0.1017,
+      "max_w_diff_vs_sk": 0.047013902813739766
+    },
+    "c_gd": {
+      "train": {
+        "MAE": 0.25171336185929805,
+        "RMSE": 0.3189020395176462,
+        "R2": 0.9640008483273185,
+        "MAPE (%)": 5.278743915796482
+      },
+      "test": {
+        "MAE": 0.2711065231134083,
+        "RMSE": 0.35058233352681256,
+        "R2": 0.9519336454471514,
+        "MAPE (%)": 4.97779358567475
+      },
+      "time_ms": 18.412,
+      "max_w_diff_vs_np": 1.3877787807814457e-16,
+      "max_w_diff_vs_sk": 0.047013902813739766
+    },
+    "sklearn_lr": {
+      "train": {
+        "MAE": 0.25209968116668224,
+        "RMSE": 0.31847129796170937,
+        "R2": 0.9640980308879135,
+        "MAPE (%)": 5.301224406721565
+      },
+      "test": {
+        "MAE": 0.2683591639390383,
+        "RMSE": 0.34595232512790175,
+        "R2": 0.9531948503222852,
+        "MAPE (%)": 4.9254762465261
+      },
+      "time_ms": 2.886
+    },
+    "ridge_default": {
+      "test": {
+        "MAE": 0.2759750835031408,
+        "RMSE": 0.3582842351582487,
+        "R2": 0.9497985190342826,
+        "MAPE (%)": 5.076465689136677
+      }
+    },
+    "lasso_default": {
+      "test": {
+        "MAE": 0.308944140740976,
+        "RMSE": 0.40152618148957503,
+        "R2": 0.9369494516280784,
+        "MAPE (%)": 5.859671392594662
+      }
+    }
+  },
+  "learning_rates": [
+    {
+      "lr": 0.001,
+      "completed_iters": 800,
+      "final_loss": 1.3733,
+      "test_rmse": 1.26,
+      "status": "Hội tụ ổn định"
+    },
+    {
+      "lr": 0.005,
+      "completed_iters": 800,
+      "final_loss": 0.1323,
+      "test_rmse": 0.4234,
+      "status": "Hội tụ ổn định"
+    },
+    {
+      "lr": 0.02,
+      "completed_iters": 800,
+      "final_loss": 0.1117,
+      "test_rmse": 0.3845,
+      "status": "Hội tụ ổn định"
+    },
+    {
+      "lr": 0.05,
+      "completed_iters": 800,
+      "final_loss": 0.1029,
+      "test_rmse": 0.3575,
+      "status": "Hội tụ ổn định"
+    },
+    {
+      "lr": 0.15,
+      "completed_iters": 800,
+      "final_loss": 0.1014,
+      "test_rmse": 0.3463,
+      "status": "Hội tụ ổn định"
+    },
+    {
+      "lr": 0.5,
+      "completed_iters": 28,
+      "final_loss": null,
+      "test_rmse": null,
+      "status": "Phân kỳ (Learning rate quá lớn)"
+    }
+  ],
+  "scaling": [
+    {
+      "scaler": "Không chuẩn hóa (Raw)",
+      "diverged": true,
+      "completed_iters": 2,
+      "final_loss": null,
+      "test_rmse": null,
+      "test_r2": null
+    },
+    {
+      "scaler": "MinMaxScaler ([0, 1])",
+      "diverged": false,
+      "completed_iters": 600,
+      "final_loss": 0.14553580725399687,
+      "test_rmse": 0.4544462747269023,
+      "test_r2": 0.919234436747916
+    },
+    {
+      "scaler": "StandardScaler (Z-score)",
+      "diverged": false,
+      "completed_iters": 600,
+      "final_loss": 0.10468372159749584,
+      "test_rmse": 0.3646891368200405,
+      "test_r2": 0.9479876130708405
+    }
+  ],
+  "polynomial": [
+    {
+      "Bậc đa thức": 1,
+      "Số đặc trưng": 7,
+      "OLS Train RMSE": 0.772,
+      "OLS Test RMSE": 0.7536,
+      "OLS Test R2": 0.7779,
+      "Ridge Train RMSE": 0.7727,
+      "Ridge Test RMSE": 0.7596,
+      "Ridge Test R2": 0.7743,
+      "Lasso Train RMSE": 0.7743,
+      "Lasso Test RMSE": 0.7569,
+      "Lasso Test R2": 0.776
+    },
+    {
+      "Bậc đa thức": 2,
+      "Số đặc trưng": 35,
+      "OLS Train RMSE": 0.6252,
+      "OLS Test RMSE": 0.6698,
+      "OLS Test R2": 0.8246,
+      "Ridge Train RMSE": 0.6571,
+      "Ridge Test RMSE": 0.6282,
+      "Ridge Test R2": 0.8457,
+      "Lasso Train RMSE": 0.6802,
+      "Lasso Test RMSE": 0.6501,
+      "Lasso Test R2": 0.8347
+    },
+    {
+      "Bậc đa thức": 3,
+      "Số đặc trưng": 119,
+      "OLS Train RMSE": 0.5426,
+      "OLS Test RMSE": 0.7841,
+      "OLS Test R2": 0.7596,
+      "Ridge Train RMSE": 0.6337,
+      "Ridge Test RMSE": 0.6117,
+      "Ridge Test R2": 0.8537,
+      "Lasso Train RMSE": 0.6881,
+      "Lasso Test RMSE": 0.6548,
+      "Lasso Test R2": 0.8323
+    },
+    {
+      "Bậc đa thức": 4,
+      "Số đặc trưng": 329,
+      "OLS Train RMSE": 0.3963,
+      "OLS Test RMSE": 2.2922,
+      "OLS Test R2": -1.0548,
+      "Ridge Train RMSE": 0.6084,
+      "Ridge Test RMSE": 0.6162,
+      "Ridge Test R2": 0.8515,
+      "Lasso Train RMSE": 0.6854,
+      "Lasso Test RMSE": 0.6536,
+      "Lasso Test R2": 0.8329
+    }
+  ],
+  "benchmark": [
+    {
+      "n_samples": 500,
+      "n_features": 20,
+      "n_iters": 1000,
+      "n_repeats": 3,
+      "c_time_ms": 8.8312,
+      "numpy_time_ms": 18.9469,
+      "sklearn_time_ms": 1.7313,
+      "speedup_c_vs_numpy": 2.1455,
+      "max_weight_diff": 0.0,
+      "bias_diff": 0.0,
+      "c_final_loss": 0.236,
+      "numpy_final_loss": 0.236
+    },
+    {
+      "n_samples": 2000,
+      "n_features": 20,
+      "n_iters": 1000,
+      "n_repeats": 3,
+      "c_time_ms": 35.2905,
+      "numpy_time_ms": 36.1327,
+      "sklearn_time_ms": 2.8496,
+      "speedup_c_vs_numpy": 1.0239,
+      "max_weight_diff": 0.0,
+      "bias_diff": 0.0,
+      "c_final_loss": 0.2476,
+      "numpy_final_loss": 0.2476
+    },
+    {
+      "n_samples": 5000,
+      "n_features": 20,
+      "n_iters": 1000,
+      "n_repeats": 3,
+      "c_time_ms": 159.0155,
+      "numpy_time_ms": 141.5944,
+      "sklearn_time_ms": 6.9877,
+      "speedup_c_vs_numpy": 0.8904,
+      "max_weight_diff": 0.0,
+      "bias_diff": 0.0,
+      "c_final_loss": 0.249,
+      "numpy_final_loss": 0.249
+    },
+    {
+      "n_samples": 10000,
+      "n_features": 20,
+      "n_iters": 1000,
+      "n_repeats": 3,
+      "c_time_ms": 325.3155,
+      "numpy_time_ms": 278.4211,
+      "sklearn_time_ms": 11.8752,
+      "speedup_c_vs_numpy": 0.8558,
+      "max_weight_diff": 0.0,
+      "bias_diff": 0.0,
+      "c_final_loss": 0.245,
+      "numpy_final_loss": 0.245
+    },
+    {
+      "n_samples": 25000,
+      "n_features": 20,
+      "n_iters": 1000,
+      "n_repeats": 3,
+      "c_time_ms": 654.6333,
+      "numpy_time_ms": 833.1383,
+      "sklearn_time_ms": 14.4735,
+      "speedup_c_vs_numpy": 1.2727,
+      "max_weight_diff": 0.0,
+      "bias_diff": 0.0,
+      "c_final_loss": 0.2492,
+      "numpy_final_loss": 0.2492
+    }
+  ],
+  "demo_houses": [
+    {
+      "mo_ta": "Nhà phố mặt tiền Phường 1 (TP. Trà Vinh)",
+      "dien_tich": 120.0,
+      "vi_tri": "Phường 1 (TP. Trà Vinh)",
+      "loai_duong": "Mặt tiền đường lớn",
+      "pred_np": 8.32,
+      "pred_c": 8.32,
+      "pred_sk": 8.32,
+      "don_gia_tr_m2": 69.3
+    },
+    {
+      "mo_ta": "Nhà 2 tầng đường nội bộ Phường 5 (TP. Trà Vinh)",
+      "dien_tich": 100.0,
+      "vi_tri": "Phường 5 (TP. Trà Vinh)",
+      "loai_duong": "Đường nhựa nội bộ",
+      "pred_np": 5.28,
+      "pred_c": 5.28,
+      "pred_sk": 5.28,
+      "don_gia_tr_m2": 52.8
+    },
+    {
+      "mo_ta": "Nhà cấp 4 hẻm xe hơi Xã Long Đức (TP. Trà Vinh)",
+      "dien_tich": 150.0,
+      "vi_tri": "Xã Long Đức (TP. Trà Vinh)",
+      "loai_duong": "Hẻm xe hơi",
+      "pred_np": 3.77,
+      "pred_c": 3.77,
+      "pred_sk": 3.77,
+      "don_gia_tr_m2": 25.1
+    },
+    {
+      "mo_ta": "Nhà vườn hẻm xe máy Huyện Càng Long",
+      "dien_tich": 180.0,
+      "vi_tri": "Huyện Càng Long",
+      "loai_duong": "Hẻm xe máy",
+      "pred_np": 2.2,
+      "pred_c": 2.2,
+      "pred_sk": 2.18,
+      "don_gia_tr_m2": 12.2
+    }
+  ],
+  "top_weights": [
+    {
+      "Đặc trưng": "vi_tri_Phường 1 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.7913,
+      "Độ lớn |w|": 0.7913
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 3 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.7344,
+      "Độ lớn |w|": 0.7344
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 2 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.6873,
+      "Độ lớn |w|": 0.6873
+    },
+    {
+      "Đặc trưng": "dien_tich",
+      "Trọng số (w)": 0.6654,
+      "Độ lớn |w|": 0.6654
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 5 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.4589,
+      "Độ lớn |w|": 0.4589
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 4 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.4461,
+      "Độ lớn |w|": 0.4461
+    },
+    {
+      "Đặc trưng": "loai_duong_Mặt tiền đường lớn",
+      "Trọng số (w)": 0.3856,
+      "Độ lớn |w|": 0.3856
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 7 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.3555,
+      "Độ lớn |w|": 0.3555
+    },
+    {
+      "Đặc trưng": "vi_tri_Phường 6 (TP. Trà Vinh)",
+      "Trọng số (w)": 0.3226,
+      "Độ lớn |w|": 0.3226
+    },
+    {
+      "Đặc trưng": "so_tang",
+      "Trọng số (w)": 0.3067,
+      "Độ lớn |w|": 0.3067
+    }
+  ],
+  "desc_stats": {
+    "dien_tich": {
+      "count": 475.0,
+      "mean": 127.18,
+      "std": 39.98,
+      "min": 46.9,
+      "25%": 97.65,
+      "50%": 125.4,
+      "75%": 152.0,
+      "max": 242.4
+    },
+    "so_phong_ngu": {
+      "count": 475.0,
+      "mean": 3.45,
+      "std": 1.03,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 6.0
+    },
+    "so_phong_wc": {
+      "count": 475.0,
+      "mean": 3.0,
+      "std": 1.09,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 5.0
+    },
+    "so_tang": {
+      "count": 475.0,
+      "mean": 1.8,
+      "std": 0.81,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 2.0,
+      "max": 4.0
+    },
+    "mat_tien_m": {
+      "count": 475.0,
+      "mean": 6.05,
+      "std": 1.1,
+      "min": 4.0,
+      "25%": 5.3,
+      "50%": 6.1,
+      "75%": 6.8,
+      "max": 9.7
+    },
+    "khoang_cach_trung_tam_km": {
+      "count": 475.0,
+      "mean": 3.31,
+      "std": 3.49,
+      "min": 0.2,
+      "25%": 1.24,
+      "50%": 2.14,
+      "75%": 3.94,
+      "max": 22.08
+    },
+    "nam_xay_dung": {
+      "count": 475.0,
+      "mean": 2016.05,
+      "std": 6.34,
+      "min": 2005.0,
+      "25%": 2011.0,
+      "50%": 2017.0,
+      "75%": 2021.0,
+      "max": 2026.0
+    },
+    "gia_ty_vnd": {
+      "count": 475.0,
+      "mean": 5.4,
+      "std": 1.67,
+      "min": 1.22,
+      "25%": 4.16,
+      "50%": 5.26,
+      "75%": 6.55,
+      "max": 10.3
+    }
+  }
+}

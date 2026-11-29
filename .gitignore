@@ -1,0 +1,25 @@
+# Môi trường ảo Python
+.venv/
+venv/
+env/
+
+# Cache & file tạm Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# File tạm khi biên dịch C
+*.obj
+*.o
+*.exp
+*.lib
+
+# File tạm Word / hệ điều hành
+~$*.docx
+~$*.doc
+.DS_Store
+Thumbs.db
+
+# File ngoài phạm vi đồ án
+Tom_tat_thoi_tiet_Sai_Gon_29_11_2026.docx
