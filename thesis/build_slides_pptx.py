@@ -314,7 +314,7 @@ def build_presentation() -> Path:
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank_layout = prs.slide_layouts[6]
-    total = 15
+    total = 17
 
     # ==========================================================================
     # SLIDE 1: TRANG BÌA (Nền xanh đậm TVU sang trọng, 2 màu chữ: trắng + xanh nhạt)
@@ -822,10 +822,109 @@ def build_presentation() -> Path:
     )
 
     # ==========================================================================
-    # SLIDE 13: DEMO ỨNG DỤNG STREAMLIT & DỰ ĐOÁN NHÀ ĐẤT TRÀ VINH
+    # SLIDE 13: ẢNH CHỤP THỰC TẾ GIAO DIỆN STREAMLIT (1/2) - TAB 1 & TAB 2
+    # ==========================================================================
+    def add_framed_screenshot(slide, img_path: Path, left: float, top: float, width: float, height: float, caption: str) -> None:
+        frame = slide.shapes.add_shape(
+            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height)
+        )
+        frame.adjustments[0] = 0.025
+        frame.fill.solid()
+        frame.fill.fore_color.rgb = LIGHT_BG
+        frame.line.color.rgb = NAVY
+        frame.line.width = Pt(1.25)
+
+        add_picture_fit(slide, img_path, left + 0.10, top + 0.10, width - 0.20, height - 0.64)
+
+        tb_cap = slide.shapes.add_textbox(
+            Inches(left + 0.12), Inches(top + height - 0.50), Inches(width - 0.24), Inches(0.44)
+        )
+        tf_cap = tb_cap.text_frame
+        tf_cap.word_wrap = True
+        p_cap = tf_cap.paragraphs[0]
+        p_cap.alignment = PP_ALIGN.CENTER
+        r_cap = p_cap.add_run()
+        r_cap.text = caption
+        r_cap.font.name = FONT_MAIN
+        r_cap.font.size = Pt(11.5)
+        r_cap.font.bold = True
+        r_cap.font.color.rgb = NAVY
+
+    s13_ui1 = prs.slides.add_slide(blank_layout)
+    add_header_footer(
+        s13_ui1,
+        "5. HÌNH ẢNH THỰC TẾ GIAO DIỆN ỨNG DỤNG STREAMLIT (1/2)",
+        "Ảnh chụp trực tiếp trên trình duyệt: Tab 1 (EDA & Tiền xử lý) và Tab 2 (Gradient Descent & Đối chiếu)",
+        13,
+        total,
+    )
+    add_framed_screenshot(
+        s13_ui1,
+        FIG_DIR / "ui_tab1_eda.png",
+        0.48,
+        1.24,
+        6.08,
+        5.62,
+        "Tab 1: Giao diện tổng quan, Sidebar cấu hình, KPI 500 → 475 mẫu và tóm tắt tiền xử lý",
+    )
+    add_framed_screenshot(
+        s13_ui1,
+        FIG_DIR / "ui_tab2_gd.png",
+        6.78,
+        1.24,
+        6.08,
+        5.62,
+        "Tab 2: Đường cong mất mát MSE trực tiếp & bảng đối chiếu NumPy GD, C Core (20,5 ms), sklearn",
+    )
+    add_notes(
+        s13_ui1,
+        "Đây là hình ảnh chụp thực tế ứng dụng Streamlit khi chạy trên trình duyệt. "
+        "Bên trái là Tab 1 hiển thị thanh cấu hình siêu tham số bên Sidebar, thống kê 500 mẫu thô, 38 ô thiếu, 25 ngoại lai IQR và bảng kiểm tra thiếu dữ liệu. "
+        "Bên phải là Tab 2 vẽ trực tiếp đường cong mất mát MSE của NumPy GD và C Core GD cùng bảng đối chiếu thời gian chạy thực tế ngay bên dưới."
+    )
+
+    # ==========================================================================
+    # SLIDE 14: ẢNH CHỤP THỰC TẾ GIAO DIỆN STREAMLIT (2/2) - TAB 4 & TAB 6
+    # ==========================================================================
+    s14_ui2 = prs.slides.add_slide(blank_layout)
+    add_header_footer(
+        s14_ui2,
+        "5. HÌNH ẢNH THỰC TẾ GIAO DIỆN ỨNG DỤNG STREAMLIT (2/2)",
+        "Ảnh chụp trực tiếp trên trình duyệt: Tab 4 (Demo Dự đoán giá nhà) và Tab 6 (Lõi C & Benchmark)",
+        14,
+        total,
+    )
+    add_framed_screenshot(
+        s14_ui2,
+        FIG_DIR / "ui_tab4_demo.png",
+        0.48,
+        1.24,
+        6.08,
+        5.62,
+        "Tab 4: Form nhập thông số → Giá dự đoán (kèm ±RMSE), đối chiếu 5 mô hình & giải thích đóng góp",
+    )
+    add_framed_screenshot(
+        s14_ui2,
+        FIG_DIR / "ui_tab6_benchmark.png",
+        6.78,
+        1.24,
+        6.08,
+        5.62,
+        "Tab 6: Nạp thành công gd_core.dll qua ctypes, chạy Benchmark trực tiếp & kiểm chứng lệch 2.22e-16",
+    )
+    add_notes(
+        s14_ui2,
+        "Tiếp theo là hai màn hình thực tế quan trọng nhất khi demo. "
+        "Bên trái là Tab 4: người dùng nhập thông số căn nhà và bấm nút dự đoán, hệ thống trả về hộp giá dự đoán nổi bật kèm khoảng sai số ±RMSE, "
+        "bảng đối chiếu 5 mô hình và biểu đồ giải thích yếu tố nào cộng hoặc trừ vào giá. "
+        "Bên phải là Tab 6 chứng minh thư viện gd_core.dll đã nạp thành công và cho phép chạy Benchmark C vs. NumPy trực tiếp trên giao diện."
+    )
+
+    # ==========================================================================
+    # SLIDE 15: KỊCH BẢN THỬ NGHIỆM DỰ ĐOÁN NHÀ ĐẤT TRÀ VINH
     # ==========================================================================
     s13 = prs.slides.add_slide(blank_layout)
-    add_header_footer(s13, "5. DEMO ỨNG DỤNG STREAMLIT & KỊCH BẢN DỰ ĐOÁN", "Giao diện web 6 tab tương tác – Dự đoán tức thì kèm giải thích mức đóng góp", 13, total)
+    add_header_footer(s13, "5. KỊCH BẢN THỬ NGHIỆM DỰ ĐOÁN NHÀ ĐẤT TRÀ VINH", "Kết quả dự đoán 4 căn nhà mẫu và phân rã mức đóng góp từng yếu tố", 15, total)
 
     d_rows = [
         [h["mo_ta"], f"{h['dien_tich']:.0f} m²", f"{h['pred_np']:.2f} tỷ", f"{h['pred_sk']:.2f} tỷ", f"{h['don_gia_tr_m2']:.1f} tr/m²"]
@@ -864,10 +963,10 @@ def build_presentation() -> Path:
     )
 
     # ==========================================================================
-    # SLIDE 14: KẾT LUẬN, HẠN CHẾ & HƯỚNG PHÁT TRIỂN
+    # SLIDE 16: KẾT LUẬN, HẠN CHẾ & HƯỚNG PHÁT TRIỂN
     # ==========================================================================
     s14 = prs.slides.add_slide(blank_layout)
-    add_header_footer(s14, "6. KẾT LUẬN, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN", "Tổng kết những kết quả đạt được và định hướng hoàn thiện hệ thống", 14, total)
+    add_header_footer(s14, "6. KẾT LUẬN, HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN", "Tổng kết những kết quả đạt được và định hướng hoàn thiện hệ thống", 16, total)
 
     add_card(
         s14, 0.55, 1.35, 5.95, 5.42,
