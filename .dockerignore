@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+thesis/
+progress-report/
+soft/
+scr/figures/
+scr/notebooks/
+Tom_tat_thoi_tiet_Sai_Gon_29_11_2026.docx
