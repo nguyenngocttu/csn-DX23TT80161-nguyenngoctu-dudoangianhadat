@@ -504,8 +504,8 @@ def add_cover_page(doc: Document, logo_path: Path, is_main_cover: bool = True) -
     )
     info_rows = [
         ("Sinh viên thực hiện:", "[Họ và tên sinh viên]"),
-        ("Lớp:", "[Mã lớp]"),
-        ("MSSV:", "[Mã số sinh viên]"),
+        ("Lớp:", "DX23TT80161"),
+        ("MSSV:", "170123617"),
         ("Ngành:", "Công nghệ thông tin"),
         ("Giảng viên hướng dẫn:", "ThS. Nguyễn Nhứt Lam"),
     ]

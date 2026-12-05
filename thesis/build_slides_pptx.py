@@ -392,7 +392,7 @@ def build_presentation() -> Path:
     r_info = p_info.add_run()
     r_info.text = (
         "Sinh viên thực hiện:  [Họ và tên sinh viên]\n"
-        "MSSV / Lớp:             [Mã số sinh viên]  –  [Mã lớp]\n"
+        "MSSV / Lớp:             170123617  –  DX23TT80161\n"
         "Giảng viên hướng dẫn:  ThS. Nguyễn Nhứt Lam"
     )
     r_info.font.name = FONT_MAIN
@@ -402,7 +402,7 @@ def build_presentation() -> Path:
     add_notes(
         s1,
         "Kính chào quý thầy cô trong Hội đồng chấm Thực tập Đồ án Chuyên ngành. "
-        "Em là [Họ và tên], sinh viên lớp [Mã lớp]. Hôm nay em xin trình bày báo cáo Đề tài số 8: "
+        "Em là [Họ và tên], sinh viên lớp DX23TT80161. Hôm nay em xin trình bày báo cáo Đề tài số 8: "
         "'Hồi quy tuyến tính dự đoán giá nhà đất' dưới sự hướng dẫn của thầy ThS. Nguyễn Nhứt Lam."
     )
 
@@ -1060,7 +1060,7 @@ def build_presentation() -> Path:
     p_ct.alignment = PP_ALIGN.CENTER
     p_ct.space_before = Pt(16)
     r_ct = p_ct.add_run()
-    r_ct.text = "Sinh viên: [Họ và tên sinh viên]  |  MSSV: [Mã số sinh viên]  |  Email: [email@st.tvu.edu.vn]"
+    r_ct.text = "Sinh viên: [Họ và tên sinh viên]  |  MSSV: 170123617  |  Lớp: DX23TT80161  |  Email: [email@st.tvu.edu.vn]"
     r_ct.font.name = FONT_MAIN
     r_ct.font.size = Pt(12.5)
     r_ct.font.color.rgb = SOFT_BLUE

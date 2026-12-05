@@ -136,7 +136,7 @@ def build_front_matter(doc: Document, logo_path: Path, stats: Dict) -> None:
     )
     add_body(
         doc,
-        "Cuối cùng, tôi xin cảm ơn gia đình và các bạn sinh viên lớp [Mã lớp] đã luôn đồng hành, hỗ trợ "
+        "Cuối cùng, tôi xin cảm ơn gia đình và các bạn sinh viên lớp DX23TT80161 đã luôn đồng hành, hỗ trợ "
         "và chia sẻ kinh nghiệm trong suốt quá trình thực hiện đề tài. Dù đã rất nỗ lực, báo cáo khó tránh khỏi "
         "những thiếu sót nhất định; tôi rất mong nhận được những ý kiến đóng góp quý báu từ quý thầy cô trong "
         "Hội đồng để tiếp tục hoàn thiện kiến thức và kỹ năng nghề nghiệp.",

@@ -9,8 +9,8 @@ Repository thực hiện **Thực tập Đồ án Chuyên ngành** – Khoa Côn
 
 * **Tên đề tài:** Hồi quy tuyến tính dự đoán giá nhà đất
 * **Sinh viên thực hiện:** `[Họ và tên sinh viên]`
-* **MSSV:** `[Mã số sinh viên]`
-* **Lớp:** `[Mã lớp]`
+* **MSSV:** `170123617`
+* **Lớp:** `DX23TT80161`
 * **Giảng viên hướng dẫn:** ThS. Nguyễn Nhứt Lam
 * **Email liên hệ:** `[email@st.tvu.edu.vn]`
 * **Số điện thoại:** `[0xxx.xxx.xxx]`
