@@ -108,7 +108,7 @@ def build_front_matter(doc: Document, logo_path: Path, stats: Dict) -> None:
     p_s.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p_s.paragraph_format.space_before = Pt(24)
     p_s.paragraph_format.right_indent = Cm(0.8)
-    r_s = p_s.add_run("Vĩnh Long, ngày ..... tháng ..... năm 2026\nSinh viên thực hiện\n(Ký và ghi rõ họ tên)\n\n\n\n[Họ và tên sinh viên]")
+    r_s = p_s.add_run("Vĩnh Long, ngày ..... tháng ..... năm 2026\nSinh viên thực hiện\n(Ký và ghi rõ họ tên)\n\n\n\nNguyễn Ngọc Tú")
     r_s.font.name = "Times New Roman"
     r_s.font.size = Pt(13)
 

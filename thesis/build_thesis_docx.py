@@ -35,7 +35,6 @@ def main() -> Path:
 
     doc = Document()
     configure_base_styles(doc)
-    enable_update_fields_on_open(doc)
 
     # 1. Bìa chính, Bìa phụ và Phần đầu quyển (Lời cam đoan → Tóm tắt)
     build_front_matter(doc, logo_path=logo_path, stats=stats)

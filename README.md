@@ -8,7 +8,7 @@ Repository thực hiện **Thực tập Đồ án Chuyên ngành** – Khoa Côn
 *(Điền thông tin cá nhân của bạn vào các khung `[...]` trước khi nộp)*
 
 * **Tên đề tài:** Hồi quy tuyến tính dự đoán giá nhà đất
-* **Sinh viên thực hiện:** `[Họ và tên sinh viên]`
+* **Sinh viên thực hiện:** `Nguyễn Ngọc Tú`
 * **MSSV:** `170123617`
 * **Lớp:** `DX23TT80161`
 * **Giảng viên hướng dẫn:** ThS. Nguyễn Nhứt Lam

@@ -1,7 +1,7 @@
 # Báo Cáo Tiến Độ Thực Tập Đồ Án Chuyên Ngành – Tuần 01
 
 * **Đề tài:** Hồi quy tuyến tính dự đoán giá nhà đất (Đề tài số 8)
-* **Sinh viên thực hiện:** `[Họ và tên sinh viên]` – MSSV: `170123617` – Lớp: `DX23TT80161`
+* **Sinh viên thực hiện:** `Nguyễn Ngọc Tú` – MSSV: `170123617` – Lớp: `DX23TT80161`
 * **Giảng viên hướng dẫn:** ThS. Nguyễn Nhứt Lam
 
 ---
